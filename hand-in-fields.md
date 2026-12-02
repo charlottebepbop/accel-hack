@@ -1,4 +1,4 @@
-# Hand-in fields (drafted 2 Dec from pitch.md and today's runs). [TBD] = waits on Alex.
+# Hand-in fields. OUTDATED since 13:10 on 2 Dec: fields 2, 3 and Responsible design were updated on the BuilderBase form with the rerun numbers. The form holds the current text.
 
 ## 1. What did you build, and what problem does it solve?
 

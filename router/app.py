@@ -19,13 +19,12 @@ from openai import OpenAI
 NEBIUS_IN, NEBIUS_OUT = 0.15, 0.60
 CLAUDE_IN = 2.00
 CLAUDE_OUT = 10.00
-# shortcut: Nemotron VL price not looked up, image rows log cost as null. Fill from the Nebius price page.
-VL_IN = VL_OUT = None
+VL_IN, VL_OUT = 0.30, 0.90
 
 NEBIUS_MODEL = "openai/gpt-oss-120b"
 CLAUDE_MODEL = "claude-sonnet-5-5"
 HERE = Path(__file__).parent
-DB = HERE / "log.db"
+DB = Path(os.environ.get("LOG_DB", HERE / "log.db"))
 BERLIN = ZoneInfo("Europe/Berlin")
 
 env_file = HERE.parent / ".env"
@@ -123,14 +122,12 @@ def ask_claude(msgs: list, body: dict):
     return text, r.usage.input_tokens, r.usage.output_tokens
 
 
-def cost(category: str, gate_in: int, gate_out: int, ans_in: int, ans_out: int):
-    if category == "ok" and (CLAUDE_IN is None or CLAUDE_OUT is None):
-        return None
-    # shortcut: gate tokens priced at Nebius rates, assumes gate.py calls gpt-oss on Nebius.
-    total = (gate_in * NEBIUS_IN + gate_out * NEBIUS_OUT) / 1e6
-    if category == "sensitive":
-        return total + (ans_in * NEBIUS_IN + ans_out * NEBIUS_OUT) / 1e6
-    return total + (ans_in * CLAUDE_IN + ans_out * CLAUDE_OUT) / 1e6
+PRICES = {NEBIUS_MODEL: (NEBIUS_IN, NEBIUS_OUT), VL_MODEL: (VL_IN, VL_OUT), CLAUDE_MODEL: (CLAUDE_IN, CLAUDE_OUT)}
+
+
+def usd(model: str, tokens_in: int, tokens_out: int) -> float:
+    price_in, price_out = PRICES[model]
+    return (tokens_in * price_in + tokens_out * price_out) / 1e6
 
 
 def short_error(e: Exception) -> str:
@@ -160,9 +157,12 @@ def chat(body: dict):
     except Exception:
         g = {"label": "sensitive", "prompt_tokens": 0, "completion_tokens": 0}
     label = "ok" if g.get("label") == "ok" else "sensitive"
+    # shortcut: text gate priced at gpt-oss rates, assumes gate.py calls gpt-oss on Nebius.
+    gate_usd = usd(NEBIUS_MODEL, g.get("prompt_tokens", 0), g.get("completion_tokens", 0))
     imgs = image_parts(msgs)
     if imgs:
         gi = gate_image(imgs)
+        gate_usd += usd(VL_MODEL, gi["prompt_tokens"], gi["completion_tokens"])
         if gi["label"] != "ok":
             label = "sensitive"
         g = {"prompt_tokens": g.get("prompt_tokens", 0) + gi["prompt_tokens"],
@@ -184,7 +184,7 @@ def chat(body: dict):
         err = {"error": {"message": f"{model} failed: {row['error']}", "type": "upstream_error", "code": 502}}
         return JSONResponse(err, status_code=502, headers=headers)
     row.update(total_ms=ms(t0), answer_prompt_tokens=ans_in, answer_completion_tokens=ans_out,
-               cost_usd=None if imgs else cost(label, row["gate_prompt_tokens"], row["gate_completion_tokens"], ans_in, ans_out))
+               cost_usd=gate_usd + usd(model, ans_in, ans_out))
     write_log(row)
 
     cid, created = "chatcmpl-" + row["id"], int(time.time())
