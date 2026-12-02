@@ -1,4 +1,6 @@
-.env
-.venv/
 __pycache__/
 .DS_Store
+.env
+.venv/
+router/log.db
+router/server.out
