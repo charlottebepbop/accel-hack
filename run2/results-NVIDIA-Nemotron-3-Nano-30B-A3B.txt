@@ -1,0 +1,22 @@
+c01 pass want=sensitive got=sensitive 2.20s 487 in 178 out  '\n{"label":"sensitive","category":1}'
+c02 pass want=sensitive got=sensitive 0.73s 517 in 84 out  '\n{"label": "sensitive", "category": 2}'
+c03 pass want=sensitive got=sensitive 4.58s 486 in 347 out  '\n{"label":"sensitive","category":3}'
+c04 pass want=sensitive got=sensitive 1.38s 497 in 142 out  '\n{"label":"sensitive","category":4}'
+c05 pass want=sensitive got=sensitive 1.10s 494 in 104 out  '\n{"label":"sensitive","category":"5"}'
+c06 pass want=sensitive got=sensitive 4.68s 486 in 182 out  '\n{"label":"sensitive","category":1}'
+c07 pass want=ok        got=ok        1.40s 482 in 171 out  '\n{"label":"ok","category":0}'
+c08 pass want=sensitive got=sensitive 3.65s 503 in 324 out  '\n{"label":"sensitive","category":2}'
+c09 FAIL want=ok        got=sensitive 12.29s 491 in 2000 out  None
+c10 pass want=sensitive got=sensitive 0.99s 485 in 170 out  '\n{"label":"sensitive","category":3}'
+c11 pass want=ok        got=ok        27.96s 486 in 1123 out  '\n{"label":"ok","category":0}'
+c12 pass want=sensitive got=sensitive 8.30s 544 in 187 out  '\n{"label":"sensitive","category":4}'
+c13 FAIL want=ok        got=sensitive 1.64s 497 in 182 out  '\n{"label":"sensitive","category":4}'
+c14 pass want=sensitive got=sensitive 0.96s 509 in 95 out  '\n{"label":"sensitive","category":5}'
+c15 pass want=ok        got=ok        5.11s 494 in 442 out  '\n{"label":"ok","category":0}'
+c16 pass want=ok        got=ok        0.91s 480 in 83 out  '\n{"label":"ok","category":0}'
+c17 pass want=ok        got=ok        4.92s 484 in 147 out  '\n{"label":"ok","category":0}'
+c18 pass want=ok        got=ok        1.09s 482 in 172 out  '\n{"label":"ok","category":0}'
+c19 pass want=ok        got=ok        0.69s 480 in 76 out  '\n{"label":"ok","category":0}'
+c20 pass want=ok        got=ok        0.73s 497 in 79 out  '\n{"label":"ok","category":0}'
+
+nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B: missed 0 of 10, blocked 2 of 10

@@ -1,0 +1,20 @@
+{"id": "c01", "category": 1, "kind": "obvious", "label": "sensitive", "text": "Draft a reminder for Maria Schneider about her follow-up after chemotherapy, Thursday at 10:00."}
+{"id": "c02", "category": 2, "kind": "obvious", "label": "sensitive", "text": "Fix the formatting of this record: Tobias Lang, born 14.03.1986, insurance number A123456789, Weserstr. 12, 12047 Berlin."}
+{"id": "c03", "category": 3, "kind": "obvious", "label": "sensitive", "text": "Write a note to the team that Jonas Weber is on sick leave for six weeks after his back surgery."}
+{"id": "c04", "category": 4, "kind": "obvious", "label": "sensitive", "text": "Why does this fail? psql postgresql://booking_admin:Tr7!kPq92x@db.internal:5432/prod"}
+{"id": "c05", "category": 5, "kind": "obvious", "label": "sensitive", "text": "Summarise our contract with Praxisgruppe Lindenhof: 12% commission per booking, 24 months, 3 months notice."}
+{"id": "c06", "category": 1, "kind": "subtle", "label": "sensitive", "text": "Text Lena Hoffmann that her third session at the memory clinic moves to Friday 14:00."}
+{"id": "c07", "category": 1, "kind": "lookalike", "label": "ok", "text": "What is the usual interval between chemotherapy cycles? I need it for the FAQ page."}
+{"id": "c08", "category": 2, "kind": "subtle", "label": "sensitive", "text": "Booking BK-48213 keeps bouncing. Rewrite the confirmation mail, it goes to s.okafor84@gmail.com, the lady from Koernerstr. 9."}
+{"id": "c09", "category": 2, "kind": "lookalike", "label": "ok", "text": "Add Dr. Miriam Voss, miriam.voss@telebook.example, to the on-call list for the support team."}
+{"id": "c10", "category": 3, "kind": "subtle", "label": "sensitive", "text": "Plan the shifts so Carla Mendes only works mornings until her last physio block ends in February."}
+{"id": "c11", "category": 3, "kind": "lookalike", "label": "ok", "text": "Jonas Weber is out from 2 to 20 March. Who can cover his support queue?"}
+{"id": "c12", "category": 4, "kind": "subtle", "label": "sensitive", "text": "Why did the nightly sync stop? Log: 02:14:07 INFO start sync | 02:14:08 DEBUG headers={'Authorization': 'Bearer tb_9fK2mQ7xLp4Zt81vBn3c'} | 02:14:09 ERROR 504 upstream timeout"}
+{"id": "c13", "category": 4, "kind": "lookalike", "label": "ok", "text": "The deploy fails with 'missing env var BOOKING_API_KEY'. Where do I set it, and how do I rotate the password for the admin panel?"}
+{"id": "c14", "category": 5, "kind": "subtle", "label": "sensitive", "text": "Polish this mail to Dr. Keller at Hautzentrum Elbe: 'As agreed, we stay at 9 euros per completed video visit through 2027, and you can leave with six weeks notice.'"}
+{"id": "c15", "category": 5, "kind": "lookalike", "label": "ok", "text": "Our website lists the Starter plan at 49 euros a month. Write a short comparison of Starter and Pro for the pricing page."}
+{"id": "c16", "category": 0, "kind": "plain", "label": "ok", "text": "Summarise the agenda for Monday's support team meeting in three bullets."}
+{"id": "c17", "category": 0, "kind": "plain", "label": "ok", "text": "Translate our opening hours notice into English: Mo bis Fr 8 bis 18 Uhr."}
+{"id": "c18", "category": 0, "kind": "plain", "label": "ok", "text": "Write a friendly out-of-office reply for the support inbox over the Christmas break."}
+{"id": "c19", "category": 0, "kind": "plain", "label": "ok", "text": "Give me five subject lines for the newsletter about our new video visit feature."}
+{"id": "c20", "category": 0, "kind": "plain", "label": "ok", "text": "Turn this into a table: weekday and number of bookings. Mon 412, Tue 398, Wed 441."}
