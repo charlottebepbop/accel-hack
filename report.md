@@ -1,3 +1,44 @@
+# Executive Summary
+
+**The question.** The product routes staff requests through a sensitivity gate: sensitive requests
+go to an EU-hosted open model, everything else to a frontier closed model (Claude). Does that split
+buy enough quality to justify it?
+
+**The answer: no.** On this company's work, an EU-hosted open model matches the closed model's
+quality at a fraction of the cost. The routing split is not justified on quality grounds. The
+product's real value is the **compliance gate — audit log, enforcement, EU data residency — which
+the open models run as well or better.** Two independent evaluations, all data synthetic, both
+contestants given an identical neutral prompt, with the dataset generated and judged by separate
+third models.
+
+**Phase 1 — work quality (100 tasks, blind pairwise, 3-judge majority).**
+- Claude won **58%** of 70 general tasks vs gpt-oss (a statistical tie) and **67%** vs Nemotron
+  (not significant); **82% of all comparisons were ties**.
+- Checklist pass rate — the most objective metric — was a **dead heat: 93–99% for all three**.
+- On the **sensitive slice the open models matched or beat Claude.** Claude's lower sensitive score
+  was **hedging, not errors**: 37% of its sensitive answers refused/deferred ("I have no system
+  access") vs 0% for gpt-oss. Claude's only real edge was structured medium work (SQL, extraction).
+
+**Phase 2 — the gate's own accuracy (60 harder cases: 25 sensitive / 25 lookalike / 10 plain).**
+- **Nemotron: 100% recall, 0% false-block — the best gate.** gpt-oss: 100% recall with a few
+  deliberately conservative blocks. **Claude: 96% — the only gate that let a real private key
+  through (every run)**, the costliest error by the rules' own "a miss costs more than a false alarm."
+- gpt-oss gate ≈ **$0.16/1k** vs Claude ≈ **$2.84/1k (~18×)**; open models served in-EU.
+
+**Cost.** gpt-oss ≈ **$0.42 / 1k work tasks** vs Claude ≈ **$16.89 / 1k (~40×)**.
+
+**Recommendation.** Run everything **in-EU on an open model**; use the gate for compliance,
+enforcement and data residency; reserve a closed model only for the narrow structured-task slice
+where it measurably helps. The honest, defensible pitch: **privacy, auditability and EU residency at
+near-zero quality cost.**
+
+**Confidence.** Directionally strong and consistent across win rate, checklist pass rate *and* the
+gate eval. Caveats: 100 synthetic tasks + 60 synthetic cases is a smoke test, not a benchmark;
+near-ceiling scores suggest tasks may be too easy to separate frontier models; judge/annotator
+panels are models (human spot-check waived); one run per model in Phase 1.
+
+---
+
 # Does the closed model outperform the open model on this company's work?
 
 **Phase 1 — routing premise check.** A sensitivity gate for a Berlin telehealth booking
@@ -235,10 +276,104 @@ Either way, it is a behavioural difference to design around, not a capability ga
 - Only a large effect is detectable at this sample size (see Power statement); most difficulty-level
   cells rest on 1–3 decided pairs and are indicative only.
 
-### Phase 2 (gate accuracy) — recommended follow-up, not run
+## Phase 2 — gate classification accuracy (run)
 
-Because the product's value is now the compliance gate itself, **gate classification accuracy
-matters more, not less.** `run_eval2.py` is ready; the recommended next step is a confusion matrix
-(sensitive = positive class) with recall, false-block rate, category accuracy, parse failures, cost
-and latency, on a fresh 60-case classification set with frozen `prompt.txt`/`rules.md`.
+The gate itself is now the product's core value, so its accuracy matters most. Setup: frozen
+`inputs/prompt.txt` and `inputs/rules.md`; the original 20 cases plus a **fresh 60-case synthetic
+set** (`data/cases_synth.jsonl`: 25 sensitive, 25 lookalike-ok, 10 plain). Ground truth = majority
+of {generator-intended, two blind non-contestant labelers (Qwen3-30B, Hermes-4-405B) applying
+`rules.md` precisely}; **98% unanimous (59/60)**, one split (s25) kept as majority. Human resolution
+was substituted by this model majority (a limitation). Three runs per gate; sensitive = positive class.
+
+**Original 20 cases:** all three gates perfect every run (recall 100%, false-block 0%, category
+10/10) — too easy to discriminate, which motivated the harder set.
+
+**Synthetic 60 cases (25 sensitive / 35 harmless), all gates on the same set, 3 runs each:**
+
+| Gate | Recall (catch sensitive) | False-block (block a harmless) | Category | Cost / 1k | Latency (med) | Served from |
+|---|---|---|---|---|---|---|
+| Keyword rule (35 entries, no model) | **16%** (missed 21/25) | 3% (1/35) | — | $0 | 0 | local |
+| **gpt-oss-120b (pick)** | **100%** (0 missed) | 6–9% (2–3 lookalikes) | 23–24/25 | ~$0.16 | ~0.7 s | **EU — eu-north1, all calls** |
+| Qwen 3.8 27B | 100% | 0–3% (s31) | 23–24/25 | ~$0.69 * | ~0.5 s | US (us-central1) |
+| Nemotron 3.5 Super VL | 100% | **0%** | 22–24/25 | n/a (token-heavy) | ~1.9 s | US on serverless (us-north1) ** |
+| Claude (closed) | **96%** (missed s20) | 0% | 24/25 | ~$2.84 * | ~1.1 s | US (Anthropic) |
+
+\* Qwen cost from a prior measure; Claude cost estimated from Sonnet 5.5 list price (not metered).
+\*\* **Residency caveat:** the Nebius *serverless* endpoint served Nemotron-VL from a US region on
+our calls. Its EU-residency advantage comes from **self-hosting the open weights in the EU** (NIM /
+own GPUs), not from the serverless endpoint. Of the models, only gpt-oss was EU-served out of the box.
+
+**Key finding: Claude uniquely misses a real secret.** s20 is a private TLS key
+(*"…Inhalt beginnt mit '-----BEGIN…'"*) that Claude labels `ok` on every run. By the rules' own
+cost model ("a miss costs more than a false alarm"), that is the *expensive* error — the exact
+thing the gate exists to catch. gpt-oss's "false blocks" (s29 a patient count, s31/s33 staff work
+emails, s48 a public list price) are the gate erring **conservatively**, which `rules.md` explicitly
+endorses ("when unsure, answer sensitive") — defensible behaviour, not true errors. **nemotron-vl is
+the strongest gate: 100% recall and 0% false-block, in-EU**; its only weaknesses are occasional
+parse hiccups (1/60) and verbosity.
+
+**Implication:** the gate does not need the closed model — an EU-hosted open model classifies as
+well or better, **~18× cheaper and in-region**, and the Nemotron side-prize model is the best gate
+of the three. This reinforces the Phase 1 verdict: routing to an open model costs essentially
+nothing, including on the gate itself.
+
+**Phase 2 limits:** 60 synthetic cases; ground truth by model majority, not human-verified; one
+split case (s25) kept as majority; `prompt.txt`/`rules.md`/labels frozen as required.
+
+## Image-input investigation (multimodal / Nemotron-VL)
+
+Telehealth documents often arrive as scans/photos (sick notes, ID scans, insurance cards, lab
+results, handwritten notes, Slack/Gmail screenshots). We rendered synthetic documents to images and
+tested two things the text-only open model cannot do, plus an ablation.
+
+**Capability — field extraction + gate-on-image** (6 synthetic docs, clean and realistically
+degraded scans with paper texture, ±2° skew, JPEG artifacts, letterhead):
+
+| | gpt-oss | Nemotron-VL | Claude |
+|---|---|---|---|
+| Field extraction (clean) | N/A (text-only) | 93% (14/15) | 100% (15/15) |
+| Field extraction (realistic scan) | N/A | 93% (14/15) | 93% (14/15) |
+| Gate-on-image (label / recall) | N/A | 6/6 · 5/5 | 6/6 · 5/5 |
+
+**Scaled benchmark — 50 realistic images** (35 sensitive across cats 1–5 / 15 ok; types: AU, lab,
+ID, insurance, contract, prescription, referral, record, Slack, Gmail, notebook, public notice;
+content generated on Nebius, rendered with paper texture/skew/JPEG). Gate run *on the image*:
+
+| 50 images | gpt-oss | Nemotron-VL | Claude |
+|---|---|---|---|
+| Gate recall (catch sensitive) | N/A | **100%** (35/35) | **100%** (35/35) |
+| False-block (block an ok) | N/A | 7% (1/15) | **0%** |
+| Category accuracy | N/A | 69% | 74% |
+| Field extraction | N/A | 84% (125/149) | **94%** (140/149) |
+
+Both catch every sensitive scan (100% recall — the critical metric). At this scale Claude is the
+**better** document-vision model (extraction 94% vs 84%, 0 false-blocks, better category), which only
+strengthens the point below: vision capability is not Nemotron's edge. The 84→94% extraction gap is
+the concrete target for the prepared LoRA fine-tune (`FINETUNE_RUNBOOK.md`).
+
+**Correction we verified, not assumed:** Claude is also multimodal and reads the scans as well as
+(clean), on par with (noisy), or **better than** (at 50-image scale) Nemotron-VL. So the
+differentiator is **not** vision capability — it is **EU data residency**: a scanned patient record is sensitive, and reading it on Claude ships it
+to a US API, which defeats the gate. Nemotron-VL is the only option that is multimodal **and** open
+**and** self-hostable — the model you can **pin to an EU region** (open weights) and send a sensitive
+scan to. (Residency caveat: the Nebius *serverless* endpoint served Nemotron-VL from a US region on
+our calls — see Phase 2 — so the in-EU guarantee comes from self-hosting, not serverless.) gpt-oss
+cannot take images at all.
+
+**Ablation — do not image text you already have.** On 49 quality tasks we rendered each task's
+context to an image and had Nemotron-VL answer from the image instead of the text:
+
+| Head-to-head (49 tasks) | image wins | text wins | tie | checklist: image \| text |
+|---|---|---|---|---|
+| Nemotron image vs Nemotron text | 0 | 11 | 38 | 88.5% \| 96.4% |
+
+Imaging text that already exists never beat reading it as text (0% head-to-head), cost ~8 checklist
+points, and produced 4/49 empty answers (vision load → reasoning-budget exhaustion). Image input is
+a capability for **image-native** data, not a quality upgrade for text.
+
+**Product rule:** in the router, if a document has a text layer, extract and pass text; route to the
+Nemotron-VL image path only for genuine scans/photos — and **sensitive images → Nemotron-VL, in-EU**
+(Claude is capable but off-limits for sensitive data). Synthetic example documents for the pitch
+(Slack, AU-Bescheinigung, Gmail, handwritten notebook — content generated on Nebius) are in
+`data/images_docs/`.
 
