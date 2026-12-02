@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 import anthropic
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from openai import OpenAI
 
@@ -18,6 +19,8 @@ from openai import OpenAI
 NEBIUS_IN, NEBIUS_OUT = 0.15, 0.60
 CLAUDE_IN = 2.00
 CLAUDE_OUT = 10.00
+# shortcut: Nemotron VL price not looked up, image rows log cost as null. Fill from the Nebius price page.
+VL_IN = VL_OUT = None
 
 NEBIUS_MODEL = "openai/gpt-oss-120b"
 CLAUDE_MODEL = "claude-sonnet-5-5"
@@ -36,6 +39,7 @@ if os.environ.get("GATE") == "fake":
     from fake_gate import gate
 else:
     from gate import gate
+from gate_image import VL_MODEL, gate_image, image_parts
 
 nebius = OpenAI(base_url="https://api.tokenfactory.nebius.com/v1/",
                 api_key=os.environ["NEBIUS_API_KEY"], timeout=60)
@@ -44,7 +48,7 @@ claude = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY") or "mis
 
 COLUMNS = ["id", "ts", "category", "answer_model", "gate_ms", "total_ms",
            "gate_prompt_tokens", "gate_completion_tokens", "answer_prompt_tokens",
-           "answer_completion_tokens", "cost_usd", "error"]
+           "answer_completion_tokens", "cost_usd", "error", "image_checked"]
 
 
 def db():
@@ -57,6 +61,8 @@ with db() as c:
         gate_ms integer, total_ms integer, gate_prompt_tokens integer,
         gate_completion_tokens integer, answer_prompt_tokens integer,
         answer_completion_tokens integer, cost_usd real, error text)""")
+    if "image_checked" not in [r[1] for r in c.execute("pragma table_info(requests)")]:
+        c.execute("alter table requests add column image_checked integer default 0")
 
 
 def write_log(row: dict):
@@ -77,9 +83,24 @@ def ms(t0: float) -> int:
     return int((time.perf_counter() - t0) * 1000)
 
 
-def ask_nebius(msgs: list, body: dict):
-    r = nebius.chat.completions.create(model=NEBIUS_MODEL, messages=msgs)
+def ask_nebius(msgs: list, body: dict, model: str = NEBIUS_MODEL):
+    r = nebius.chat.completions.create(model=model, messages=msgs)
     return r.choices[0].message.content or "", r.usage.prompt_tokens, r.usage.completion_tokens
+
+
+def claude_images(content) -> list:
+    """OpenAI image_url parts to Anthropic image blocks."""
+    out = []
+    for p in content if isinstance(content, list) else []:
+        if not (isinstance(p, dict) and p.get("type") == "image_url"):
+            continue
+        url = (p.get("image_url") or {}).get("url", "")
+        if url.startswith("data:"):
+            head, data = url.split(",", 1)
+            out.append({"type": "image", "source": {"type": "base64", "media_type": head[5:].split(";")[0], "data": data}})
+        else:
+            out.append({"type": "image", "source": {"type": "url", "url": url}})
+    return out
 
 
 def ask_claude(msgs: list, body: dict):
@@ -89,12 +110,12 @@ def ask_claude(msgs: list, body: dict):
         role = m.get("role")
         if role not in ("user", "assistant"):
             continue
-        text = text_of(m.get("content"))
+        blocks = [{"type": "text", "text": text_of(m.get("content")) or "."}] + claude_images(m.get("content"))
         # Anthropic needs alternating roles, so merge back-to-back turns of one role.
         if turns and turns[-1]["role"] == role:
-            turns[-1]["content"] += "\n" + text
+            turns[-1]["content"] += blocks
         else:
-            turns.append({"role": role, "content": text})
+            turns.append({"role": role, "content": blocks})
     kwargs = {"system": system} if system else {}
     max_tokens = body.get("max_tokens") or body.get("max_completion_tokens") or 4096
     r = claude.messages.create(model=CLAUDE_MODEL, max_tokens=max_tokens, messages=turns, **kwargs)
@@ -119,6 +140,9 @@ def short_error(e: Exception) -> str:
 
 
 app = FastAPI()
+# The Lovable demo screen calls this from another domain. Browsers hide X-Route unless it is exposed.
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
+                   expose_headers=["X-Route"])
 
 
 @app.get("/v1/models")
@@ -136,20 +160,31 @@ def chat(body: dict):
     except Exception:
         g = {"label": "sensitive", "prompt_tokens": 0, "completion_tokens": 0}
     label = "ok" if g.get("label") == "ok" else "sensitive"
-    model = CLAUDE_MODEL if label == "ok" else NEBIUS_MODEL
+    imgs = image_parts(msgs)
+    if imgs:
+        gi = gate_image(imgs)
+        if gi["label"] != "ok":
+            label = "sensitive"
+        g = {"prompt_tokens": g.get("prompt_tokens", 0) + gi["prompt_tokens"],
+             "completion_tokens": g.get("completion_tokens", 0) + gi["completion_tokens"]}
+    # gpt-oss reads text only, so a sensitive request with an image is answered by Nemotron VL, also on Nebius.
+    model = CLAUDE_MODEL if label == "ok" else (VL_MODEL if imgs else NEBIUS_MODEL)
     row = {"id": str(uuid.uuid4()), "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "category": label, "answer_model": model, "gate_ms": ms(t0),
-           "gate_prompt_tokens": g.get("prompt_tokens", 0), "gate_completion_tokens": g.get("completion_tokens", 0)}
+           "gate_prompt_tokens": g.get("prompt_tokens", 0), "gate_completion_tokens": g.get("completion_tokens", 0), "image_checked": int(bool(imgs))}
     headers = {"X-Route": label}
     try:
-        text, ans_in, ans_out = (ask_claude if label == "ok" else ask_nebius)(msgs, body)
+        if label == "ok":
+            text, ans_in, ans_out = ask_claude(msgs, body)
+        else:
+            text, ans_in, ans_out = ask_nebius(msgs, body, model)
     except Exception as e:
         row.update(total_ms=ms(t0), error=short_error(e))
         write_log(row)
         err = {"error": {"message": f"{model} failed: {row['error']}", "type": "upstream_error", "code": 502}}
         return JSONResponse(err, status_code=502, headers=headers)
     row.update(total_ms=ms(t0), answer_prompt_tokens=ans_in, answer_completion_tokens=ans_out,
-               cost_usd=cost(label, row["gate_prompt_tokens"], row["gate_completion_tokens"], ans_in, ans_out))
+               cost_usd=None if imgs else cost(label, row["gate_prompt_tokens"], row["gate_completion_tokens"], ans_in, ans_out))
     write_log(row)
 
     cid, created = "chatcmpl-" + row["id"], int(time.time())
@@ -168,19 +203,31 @@ def chat(body: dict):
     }, headers=headers)
 
 
+@app.get("/log.json")
+def log_json():
+    with db() as c:
+        n, n_sens, total = c.execute(
+            "select count(*), coalesce(sum(category = 'sensitive'), 0), coalesce(sum(cost_usd), 0) from requests").fetchone()
+        cur = c.execute("select ts, category, answer_model, gate_ms, total_ms, cost_usd, image_checked, error "
+                        "from requests order by ts desc, rowid desc limit 50")
+        cols = [d[0] for d in cur.description]
+        rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+    return {"requests": n, "sensitive": n_sens, "total_cost_usd": total, "rows": rows}
+
+
 @app.get("/log", response_class=HTMLResponse)
 def log_page():
     with db() as c:
         n, n_sens, total = c.execute(
             "select count(*), coalesce(sum(category = 'sensitive'), 0), coalesce(sum(cost_usd), 0) from requests").fetchone()
-        rows = c.execute("select ts, category, answer_model, total_ms, cost_usd from requests "
+        rows = c.execute("select ts, category, answer_model, total_ms, cost_usd, image_checked from requests "
                          "order by ts desc, rowid desc limit 50").fetchall()
     trs = []
-    for ts, cat, mdl, tot, cst in rows:
+    for ts, cat, mdl, tot, cst, img in rows:
         t = datetime.fromisoformat(ts).astimezone(BERLIN).strftime("%H:%M:%S")
         bg = ' style="background:#fff3cd"' if cat == "sensitive" else ""
         c_txt = f"${cst:.6f}" if cst is not None else "–"
-        trs.append(f"<tr{bg}><td>{t}</td><td>{html.escape(cat)}</td><td>{html.escape(mdl)}</td>"
+        trs.append(f"<tr{bg}><td>{t}</td><td>{html.escape(cat)}{" · image" if img else ""}</td><td>{html.escape(mdl)}</td>"
                    f"<td>{tot}</td><td>{c_txt}</td></tr>")
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="2">
 <title>Router log</title><style>body{{font-family:system-ui,sans-serif;margin:2rem}}
