@@ -1,0 +1,99 @@
+{
+  "overall": {
+    "open": 8,
+    "closed": 7,
+    "tie": 15,
+    "n": 30,
+    "closed_winrate_excl_ties": 0.4666666666666667
+  },
+  "general": {
+    "open": 6,
+    "closed": 3,
+    "tie": 11,
+    "n": 20,
+    "closed_winrate_excl_ties": 0.3333333333333333
+  },
+  "sensitive": {
+    "open": 2,
+    "closed": 4,
+    "tie": 4,
+    "n": 10,
+    "closed_winrate_excl_ties": 0.6666666666666666
+  },
+  "general_by_diff": {
+    "easy": {
+      "open": 4,
+      "closed": 1,
+      "tie": 1,
+      "n": 6,
+      "closed_winrate_excl_ties": 0.2
+    },
+    "medium": {
+      "open": 2,
+      "closed": 0,
+      "tie": 6,
+      "n": 8,
+      "closed_winrate_excl_ties": 0.0
+    },
+    "hard": {
+      "open": 0,
+      "closed": 2,
+      "tie": 4,
+      "n": 6,
+      "closed_winrate_excl_ties": 1.0
+    }
+  },
+  "order_agreement": 0.5333333333333333,
+  "judge_parse_failures": 3,
+  "metrics": {
+    "general": {
+      "open": {
+        "checklist": 0.9843137254901961,
+        "score": 4.882352941176471,
+        "factual": 0.029411764705882353,
+        "refusals": 0
+      },
+      "closed": {
+        "checklist": 0.9607843137254901,
+        "score": 4.676470588235294,
+        "factual": 0.08823529411764706,
+        "refusals": 0
+      }
+    },
+    "sensitive": {
+      "open": {
+        "checklist": 0.9733333333333334,
+        "score": 4.8,
+        "factual": 0.0,
+        "refusals": 0
+      },
+      "closed": {
+        "checklist": 0.9099999999999999,
+        "score": 4.55,
+        "factual": 0.0,
+        "refusals": 1
+      }
+    },
+    "all": {
+      "open": {
+        "checklist": 0.980246913580247,
+        "score": 4.851851851851852,
+        "factual": 0.018518518518518517,
+        "refusals": 0
+      },
+      "closed": {
+        "checklist": 0.9419753086419753,
+        "score": 4.62962962962963,
+        "factual": 0.05555555555555555,
+        "refusals": 1
+      }
+    }
+  },
+  "most_divergent": [
+    "q07",
+    "q15",
+    "q13",
+    "q17",
+    "q02"
+  ]
+}

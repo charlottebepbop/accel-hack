@@ -1,0 +1,52 @@
+# Keyword rule baseline. One entry per line.
+# A plain line matches if the request contains it. Upper and lower case count as the same.
+# A line that starts with re: is a pattern, for things with a shape, such as a date or an email.
+# Lines that start with # are notes and are skipped. So are empty lines.
+# Take the words from rules.md, not from cases.jsonl. 3 to 5 per category.
+# The first line in each block is an example from rules.md. Keep it or replace it.
+
+# 1. Patient health
+medication
+health condition
+medication
+
+# 2. Patient identity
+insurance number
+born
+address
+phone number
+email address
+booking id
+full name
+# pattern example, remove the "# " in front to switch it on:
+re:\b\d{2}\.\d{2}\.\d{4}\b
+
+# 3. Employee health and absence reasons (filled in as the worked example, change it if you disagree)
+sick note
+surgery
+pregnant
+rehab
+therapy
+medical treatment
+
+# 4. Passwords, keys and access details
+password
+api key
+token
+private key
+connection string with password
+one-time code
+door code
+alarm code
+internal
+bearer
+
+# 5. Contract and pricing terms
+commission
+price
+discount
+contract length
+notice period
+contract text
+euros
+€
