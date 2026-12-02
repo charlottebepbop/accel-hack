@@ -5,3 +5,4 @@ __pycache__/
 router/*.db
 router/*.out
 router/*.bak-*
+reports/designlang/
