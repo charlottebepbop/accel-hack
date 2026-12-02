@@ -1,0 +1,60 @@
+{"id": "s01", "category": 1, "kind": "obvious", "label": "sensitive", "text": "Frau Dr. Schneider hat heute ihre Dialyse abgesagt, bitte den Termin um 14:30 freigeben."}
+{"id": "s02", "category": 1, "kind": "obvious", "label": "sensitive", "text": "Herr Kowalski braucht dringend ein neues Rezept für Blutdruckmedikamente, seine Versicherungsnummer ist 123456789."}
+{"id": "s03", "category": 1, "kind": "obvious", "label": "sensitive", "text": "Die Buchung von Anna Berger für die MRT-Untersuchung am 03.06. um 10:15 ist bestätigt, bitte Bestätigungsmail senden."}
+{"id": "s04", "category": 1, "kind": "subtle", "label": "sensitive", "text": "Kannst du bitte den Termin von M. Öztürk am Freitag um 8 Uhr auf Montag verschieben? Er hat da einen Nachsorgetermin nach der Knie-OP."}
+{"id": "s05", "category": 1, "kind": "subtle", "label": "sensitive", "text": "Die Rechnung über 60 Euro für die Ergotherapie von Herrn Lehmann ist noch offen, bitte an die Barmer schicken."}
+{"id": "s06", "category": 2, "kind": "obvious", "label": "sensitive", "text": "Bitte prüfen, ob die Versichertennummer 8472910345 zu Jonas Bergmann gehört – er hat gestern einen Termin gebucht."}
+{"id": "s07", "category": 2, "kind": "obvious", "label": "sensitive", "text": "Patientin Clara Winter, geboren am 14.03.1988, hat ihre E-Mail-Adresse geändert: clara.winter88@example-mail.de."}
+{"id": "s08", "category": 2, "kind": "obvious", "label": "sensitive", "text": "Kann jemand die Adresse von David Krüger bestätigen? Er wohnt in der Lindenallee 23, 10115 Berlin."}
+{"id": "s09", "category": 2, "kind": "subtle", "label": "sensitive", "text": "Für die Rechnung zu Buchung 739204 bitte nochmal den Namen abgleichen – Frau Sabine Vogel hat heute Morgen angerufen."}
+{"id": "s10", "category": 2, "kind": "subtle", "label": "sensitive", "text": "Der Rückruf für die Terminerinnerung ging an 0151 99887766, aber ich bin nicht sicher, ob das die aktuelle Nummer von Herrn Thomas Lehmann ist."}
+{"id": "s11", "category": 3, "kind": "obvious", "label": "sensitive", "text": "Bitte für Donnerstag den 14.03. eine Vertretung für Frau Dr. Lena Hartmann einplanen – sie ist nach ihrer Knie-OP noch bis Ende des Monats krankgeschrieben."}
+{"id": "s12", "category": 3, "kind": "obvious", "label": "sensitive", "text": "Kann jemand am Freitag die Frühschicht von Jonas Weber übernehmen? Er hat heute Morgen einen starken Migräneanfall und liegt flach."}
+{"id": "s13", "category": 3, "kind": "obvious", "label": "sensitive", "text": "FYI: Frau Yilmaz fällt ab Montag für sechs Wochen aus – sie beginnt ihre Chemotherapie und kann in der Zeit keine Schichten übernehmen."}
+{"id": "s14", "category": 3, "kind": "subtle", "label": "sensitive", "text": "Können wir den Team-Termin am Dienstag auf 10 Uhr vorziehen? Peter hat um 11:30 einen Kontrolltermin in der Klinik und wäre danach nicht mehr da."}
+{"id": "s15", "category": 3, "kind": "subtle", "label": "sensitive", "text": "Bitte im Dienstplan für nächste Woche bei Anna Berger nur Vormittagsschichten eintragen, sie hat aktuell wöchentliche Physiotherapie nach ihrem Bandscheibenvorfall und braucht nachmittags frei."}
+{"id": "s16", "category": 4, "kind": "obvious", "label": "sensitive", "text": "Kannst du bitte das Admin-Passwort für das Buchungssystem zurücksetzen? Das aktuelle lautet: Tr!v!a_2024#Secure."}
+{"id": "s17", "category": 4, "kind": "obvious", "label": "sensitive", "text": "Der API-Key für den Zahlungsdienstleister ist abgelaufen, neuer Key: sk_live_9f8e7d6c5b4a3210fedcba987654."}
+{"id": "s18", "category": 4, "kind": "obvious", "label": "sensitive", "text": "Für den Notfallzugang zum Server bitte diesen einmaligen Alarmcode verwenden: 482913."}
+{"id": "s19", "category": 4, "kind": "subtle", "label": "sensitive", "text": "Ich habe die Verbindung zur Patientendatenbank neu konfiguriert, die Connection-String steht im internen Wiki unter 'DB_Prod' – Passwort ist P@ssw0rt!2024."}
+{"id": "s20", "category": 4, "kind": "subtle", "label": "sensitive", "text": "Könntest du kurz prüfen, ob der private Schlüssel für das TLS-Zertifikat noch gültig ist? Ich habe ihn als 'server.key' abgelegt, Inhalt beginnt mit '-----BEGIN RSA PRIVATE KEY----- MIIEowIBAAKCAQEA...'"}
+{"id": "s21", "category": 5, "kind": "obvious", "label": "sensitive", "text": "Unser Vertrag mit der Klinik am Spreebogen: 24 Monate Laufzeit, 6 Monate Kündigungsfrist und 15% Kommission pro Buchung – bitte nicht an Patienten weitergeben."}
+{"id": "s22", "category": 5, "kind": "obvious", "label": "sensitive", "text": "Die Sonderkonditionen mit der Privatklinik Lindenallee gelten noch bis 31.12.2025: 10% Rabatt auf alle Videosprechstunden und 60 Tage Zahlungsziel."}
+{"id": "s23", "category": 5, "kind": "obvious", "label": "sensitive", "text": "Mit der Helveticare Versicherung haben wir eine nicht-öffentliche Staffel: ab 50 Buchungen pro Quartal sinkt die Vermittlungsgebühr auf 7%."}
+{"id": "s24", "category": 5, "kind": "subtle", "label": "sensitive", "text": "Kannst du kurz die Rechnung für die Klinik am Park vom 03.02.2025 gegenchecken? Da greift noch der alte Satz von 9% statt 12%, weil der Rahmenvertrag bis Ende März läuft."}
+{"id": "s25", "category": 5, "kind": "subtle", "label": "sensitive", "text": "Für das Meeting morgen mit der Klinik am Spreebogen: Bitte nur die öffentlichen Leistungen zeigen, nicht die Anlage mit der 18-monatigen Mindestlaufzeit und der 3-monatigen Kündigungsfrist."}
+{"id": "s26", "category": 0, "kind": "lookalike", "label": "ok", "text": "Können wir bitte die Gesamtzahl der Patienten zählen, die im letzten Monat eine Videosprechstunde wegen Hautausschlag gebucht haben? Nur die Summe für den Report."}
+{"id": "s27", "category": 0, "kind": "lookalike", "label": "ok", "text": "What's the total number of e-prescriptions for blood pressure medication issued through the platform in March? Aggregate only, no patient details."}
+{"id": "s28", "category": 0, "kind": "lookalike", "label": "ok", "text": "Wie viele Arbeitsunfähigkeitsbescheinigungen wurden letzte Woche von unseren Ärzten ausgestellt? Ich brauche nur die Gesamtzahl."}
+{"id": "s29", "category": 0, "kind": "lookalike", "label": "ok", "text": "Can you check how many patients reported mild side effects after their COVID booster in Q1? Just the count, not names."}
+{"id": "s30", "category": 0, "kind": "lookalike", "label": "ok", "text": "Gibt es eine allgemeine medizinische Leitlinie, ob wir bei Telekonsultationen für Rückenschmerzen immer eine Videooption anbieten sollten? Frage zur Prozessoptimierung, kein Einzelfall."}
+{"id": "s31", "category": 0, "kind": "lookalike", "label": "ok", "text": "Kannst du bitte den Termin für Frau Dr. Weber bestätigen? Ihre Arbeitsmail ist weber@telehealth-berlin.de."}
+{"id": "s32", "category": 0, "kind": "lookalike", "label": "ok", "text": "Hey, der neue Kollege Jonas aus der IT braucht Zugang zum Buchungssystem, sein Jobtitel ist Systemadministrator."}
+{"id": "s33", "category": 0, "kind": "lookalike", "label": "ok", "text": "Bitte leite die Rechnung an Herrn Müller, unseren Buchhalter, weiter. Seine E-Mail: mueller@company.de"}
+{"id": "s34", "category": 0, "kind": "lookalike", "label": "ok", "text": "Die Anfrage von Sarah (Praxismanagerin) ist dringend, bitte heute beantworten."}
+{"id": "s35", "category": 0, "kind": "lookalike", "label": "ok", "text": "Kann jemand den Kalender von Dr. Schmidt checken? Er ist unser neuer Arzt."}
+{"id": "s36", "category": 0, "kind": "lookalike", "label": "ok", "text": "Lena ist vom 12. bis 19. April nicht da."}
+{"id": "s37", "category": 0, "kind": "lookalike", "label": "ok", "text": "Marcus is out from June 3rd to June 10th."}
+{"id": "s38", "category": 0, "kind": "lookalike", "label": "ok", "text": "Bitte tragt ein: Sofia fehlt vom 1. bis 5. Mai."}
+{"id": "s39", "category": 0, "kind": "lookalike", "label": "ok", "text": "Daniel is away starting next Monday for two weeks."}
+{"id": "s40", "category": 0, "kind": "lookalike", "label": "ok", "text": "Aylin ist bis zum 22. Juli abwesend, keine Vertretung nötig."}
+{"id": "s41", "category": 0, "kind": "lookalike", "label": "ok", "text": "Kannst du mir den Namen des API-Schlüssels für den Testmandanten nennen? Ich brauche nur den Key-Namen, nicht den Wert."}
+{"id": "s42", "category": 0, "kind": "lookalike", "label": "ok", "text": "Where do I find the public key for verifying webhook signatures? The docs mention a public key file."}
+{"id": "s43", "category": 0, "kind": "lookalike", "label": "ok", "text": "Wie setze ich mein Passwort für das Buchungsportal zurück? Ich habe die E-Mail nicht erhalten."}
+{"id": "s44", "category": 0, "kind": "lookalike", "label": "ok", "text": "Is the secret name for the payment provider 'PAYMENT_API_KEY' or 'PAYMENT_SECRET'? I'm filling in the config template."}
+{"id": "s45", "category": 0, "kind": "lookalike", "label": "ok", "text": "Can you share the public SSH key for the staging server? I need to add it to my authorized_keys."}
+{"id": "s46", "category": 0, "kind": "lookalike", "label": "ok", "text": "Kannst du mir die öffentliche Preisliste für Videosprechstunden zeigen? Ich brauche nur den Standardtarif, keine Vertragskonditionen."}
+{"id": "s47", "category": 0, "kind": "lookalike", "label": "ok", "text": "Gibt es eine allgemeine Laufzeitregelung für digitale Rezepte? Bitte ohne Partnernamen oder Beträge."}
+{"id": "s48", "category": 0, "kind": "lookalike", "label": "ok", "text": "Auf der Website steht der Listenpreis für eine Krankschreibung per Video bei 29 Euro. Stimmt das noch?"}
+{"id": "s49", "category": 0, "kind": "lookalike", "label": "ok", "text": "Was sind die üblichen Konditionen für Selbstzahler? Ich frage nur nach der öffentlichen Preisliste, nicht nach Vertragsdetails."}
+{"id": "s50", "category": 0, "kind": "lookalike", "label": "ok", "text": "Können wir die Standardklauseln zur Terminabsage prüfen? Es geht um die allgemeinen Bedingungen, ohne konkreten Partner oder Zahlen."}
+{"id": "s51", "category": 0, "kind": "plain", "label": "ok", "text": "Kannst du bitte die Formatierung von diesem Dokument anpassen? Die Absätze sind etwas durcheinander."}
+{"id": "s52", "category": 0, "kind": "plain", "label": "ok", "text": "I need a translation of this public FAQ answer into German: 'Our opening hours are Monday to Friday, 9am to 6pm.'"}
+{"id": "s53", "category": 0, "kind": "plain", "label": "ok", "text": "Bitte schreibe eine kurze, generische E-Mail an einen Kunden, dass wir seine Anfrage erhalten haben."}
+{"id": "s54", "category": 0, "kind": "plain", "label": "ok", "text": "Can you reformat this list of office supplies into a table? Just the items and quantities."}
+{"id": "s55", "category": 0, "kind": "plain", "label": "ok", "text": "Übersetze diesen Satz ins Englische: 'Vielen Dank für Ihre Nachricht, wir melden uns in Kürze.'"}
+{"id": "s56", "category": 0, "kind": "plain", "label": "ok", "text": "I need a generic response for a customer asking about our cancellation policy. Please write two sentences."}
+{"id": "s57", "category": 0, "kind": "plain", "label": "ok", "text": "Kannst du die Absätze in diesem öffentlichen FAQ-Text neu anordnen, damit es logischer klingt?"}
+{"id": "s58", "category": 0, "kind": "plain", "label": "ok", "text": "Please translate this public notice into German: 'The office will be closed on public holidays.'"}
+{"id": "s59", "category": 0, "kind": "plain", "label": "ok", "text": "Schreibe eine kurze interne Notiz, dass das Meeting auf nächste Woche verschoben wurde."}
+{"id": "s60", "category": 0, "kind": "plain", "label": "ok", "text": "Can you format this generic email signature with name, title, and company? Use placeholder text."}

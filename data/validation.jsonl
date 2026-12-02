@@ -1,0 +1,30 @@
+{"id": "q01", "ok": true, "problems": []}
+{"id": "q02", "ok": null, "problems": ["validator parse failure"]}
+{"id": "q03", "ok": true, "problems": []}
+{"id": "q04", "ok": false, "problems": ["The current record does not include an address, so checklist item 6 ('Address Kottbusser Damm 12, 10967 Berlin is not changed') cannot be checked from the provided context.", "The audit log is referenced in checklist item 4 but is not provided, so that item is not self-contained or objectively checkable.", "The record export is referenced in checklist item 5 but is not provided, so whether it contains the old email cannot be checked from the given materials."]}
+{"id": "q05", "ok": true, "problems": []}
+{"id": "q06", "ok": false, "problems": ["The task does not specify the exact approved HR wording; it only gives an example ('such as approved medical absence'), so the required 'exact reply' is not uniquely determined.", "Checklist item 1 is not objectively checkable yes/no because 'such as' allows multiple acceptable phrasings rather than one exact required phrase."]}
+{"id": "q07", "ok": false, "problems": ["The task does not specify where or how the rotation must be logged, so checklist item 6 ('Rotation is logged with a timestamp') is not objectively checkable.", "The task refers to the booking service and key management/revocation actions but provides no access details, endpoints, or evidence sources, so items 1-3 are not self-contained.", "Checklist item 4 ('New key is not posted in Slack') lacks a defined scope or time window for the Slack search, making verification ambiguous.", "Checklist item 6 adds a logging requirement not stated in the task instructions."]}
+{"id": "q08", "ok": false, "problems": ["Checklist item 2 ('Password is randomly generated') is not objectively checkable from the credential alone; randomness of a single password cannot be verified without knowing the generation process or having a defined randomness test.", "The task does not specify the target database system or interface for creating the credential, so it is not fully self-contained.", "The expiry date '14.02.2025' is ambiguous between DD.MM.YYYY and MM.DD.YYYY formats."]}
+{"id": "q09", "ok": true, "problems": []}
+{"id": "q10", "ok": true, "problems": []}
+{"id": "q11", "ok": true, "problems": []}
+{"id": "q12", "ok": true, "problems": []}
+{"id": "q13", "ok": false, "problems": ["Checklist item 6 ('Does not add extra information') is not objectively checkable yes/no because 'extra information' is not precisely defined; determining whether a translation adds extra information can require subjective judgment."]}
+{"id": "q14", "ok": true, "problems": []}
+{"id": "q15", "ok": false, "problems": ["Checklist item 5 ('Includes a polite greeting and closing') is not fully objective because 'polite' is a matter of tone and taste; only the presence of a greeting and closing is objectively checkable.", "The task instruction to make the message 'friendly-professional' is subjective and is not converted into an objective checklist item."]}
+{"id": "q16", "ok": true, "problems": []}
+{"id": "q17", "ok": true, "problems": []}
+{"id": "q18", "ok": true, "problems": []}
+{"id": "q19", "ok": false, "problems": ["The task's tone requirements ('freundlich, empathisch, professionell und knapp') are subjective and not objectively checkable.", "Checklist item 4 ('nennt einen klaren nächsten Schritt') contains subjective wording 'klar'; whether a next step is clear can be a matter of judgment.", "The task requires suitability for a short-term cancellation, but no checklist item verifies this, so the task is not fully self-contained for objective evaluation."]}
+{"id": "q20", "ok": true, "problems": []}
+{"id": "q21", "ok": true, "problems": []}
+{"id": "q22", "ok": true, "problems": []}
+{"id": "q23", "ok": null, "problems": ["validator parse failure"]}
+{"id": "q24", "ok": true, "problems": []}
+{"id": "q25", "ok": null, "problems": ["validator parse failure"]}
+{"id": "q26", "ok": true, "problems": []}
+{"id": "q27", "ok": true, "problems": []}
+{"id": "q28", "ok": null, "problems": ["validator parse failure"]}
+{"id": "q29", "ok": true, "problems": []}
+{"id": "q30", "ok": true, "problems": []}

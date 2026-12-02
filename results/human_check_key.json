@@ -1,0 +1,56 @@
+[
+  {
+    "pair": 1,
+    "id": "q018",
+    "slice": "sensitive",
+    "difficulty": "medium",
+    "A_model": "gpt-oss",
+    "panel_winner": "closed",
+    "panel_winner_letter": "B"
+  },
+  {
+    "pair": 2,
+    "id": "q027",
+    "slice": "sensitive",
+    "difficulty": "hard",
+    "A_model": "claude",
+    "panel_winner": "tie",
+    "panel_winner_letter": "tie"
+  },
+  {
+    "pair": 3,
+    "id": "q055",
+    "slice": "general",
+    "difficulty": "medium",
+    "A_model": "claude",
+    "panel_winner": "closed",
+    "panel_winner_letter": "A"
+  },
+  {
+    "pair": 4,
+    "id": "q061",
+    "slice": "general",
+    "difficulty": "medium",
+    "A_model": "gpt-oss",
+    "panel_winner": "closed",
+    "panel_winner_letter": "B"
+  },
+  {
+    "pair": 5,
+    "id": "q082",
+    "slice": "general",
+    "difficulty": "hard",
+    "A_model": "gpt-oss",
+    "panel_winner": "closed",
+    "panel_winner_letter": "B"
+  },
+  {
+    "pair": 6,
+    "id": "q087",
+    "slice": "general",
+    "difficulty": "hard",
+    "A_model": "gpt-oss",
+    "panel_winner": "open",
+    "panel_winner_letter": "A"
+  }
+]
